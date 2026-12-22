@@ -55,3 +55,14 @@ If no curated example matches the actual client, preparation keeps the real brie
 The library database is opened read-only. Project-local references never automatically become global training material, and the existing training/holdout selection rules stay intact. A project explicitly using a reference is not an unseen evaluation of that reference.
 
 Changing the captured reference, manifest or review invalidates the prepared context. Refresh the context and perform the actual editorial freshness review; do not overwrite hashes to manufacture a pass. Copy approval remains tied to the actual customer-facing copy and offer.
+
+## Recordings and historical examples (2.1)
+
+A supplied recording/transcript and today's website can show different versions.
+Record the observation date/state and distinguish video-frame inspection, audio,
+transcript and live interaction. Capture useful screen choices and branches
+without submitting a lead. A failed typo URL does not establish that the corrected
+site is absent; retain the supplied URL, identity evidence and actual destination
+without inventing a redirect. The [dated design index](design-reference-index.json)
+contains reusable research leads and their access/version limits. Reinspect
+selected references before applying them; do not add their claims to the client.

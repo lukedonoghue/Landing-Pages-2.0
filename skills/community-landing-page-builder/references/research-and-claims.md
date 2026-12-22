@@ -95,3 +95,13 @@ Classify a third-party name as a comparator, platform or specification, or prove
 ## Research stopping rule
 
 Stop when the offer, audience, action, material claims, primary objections, brand direction, and image roles are supported well enough to build. Do not collect arbitrary quotas of reviews, competitors, quotes, or emotional language.
+
+## Offer families and dated decisions (2.1)
+
+For transcripts, multiple offers, premium/X research or campaign-specific work,
+use [offer-led-research.md](offer-led-research.md). Establish current decisions
+before reusing an earlier brief; retain a shared facts block plus per-offer
+research subplans. An actual comparison guide or client-facing offer material can
+settle scope/process/fee language, but its absence does not authorize invented
+promises or block independent improvements. Keep each unknown tied to its
+material effect and smallest next owner action.

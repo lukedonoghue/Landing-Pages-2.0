@@ -100,3 +100,19 @@ Read the rendered page as a cold visitor and as the target buyer. Check:
 - no sentence is clipped, unfinished, duplicated, or stranded inside an image;
 - visible copy, metadata, alt text, structured data, form messages, and success copy agree.
 - pre-submit copy uses present or future tense and explains the destination before any action; reserve past-tense assurances such as `nothing was sent` for a genuine post-submit state.
+
+## Service headlines and natural conversion language (2.1)
+
+Use the per-offer argument in [offer-led-research.md](offer-led-research.md).
+Do not force numbers, credentials, questions or a fixed line count into every
+hero. Place supported service/location context in the eyebrow or supporting
+copy when that makes the benefit clearer. Relevance to a keyword or a legal
+edge case does not make that angle the buyer's main need. Explain the actual
+work and next conversation instead of merely saying the provider can help.
+
+Read wording aloud against the client's observed voice. Check every route and
+expanded FAQ for weak repetition, unclear referents and research/AI instruction
+language. Keep useful short lists; adjudicate critic suggestions before editing
+correct headlines, alt text or structure. New claims and draft numerical proof
+need genuine evidence; use visibly marked review-only placeholders when input
+is missing, never believable fabricated testimonials or credentials.

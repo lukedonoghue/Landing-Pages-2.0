@@ -108,3 +108,20 @@ If a suitable image cannot be sourced or generated honestly, redesign the sectio
 * `trust_class` accepts the SKILL.md role words as aliases (`proof` = `client-proof`; `portrait`, `diagram`, `screenshot` = `illustrative`). The rendered `<img>` still needs `data-image-role` with the role word.
 * Add a placement to an existing plan with `image_workflow.py add-asset --spec slot.json`, then acquire and optimise it. Inventory reads lazy-loading attributes (`data-src`, `data-lazy-src`, `bv-orig-srcset`, `data-srcset`). Optimisation converts CMYK and other modes to sRGB before encoding; the original stays hash-locked.
 * Treat portfolio photos labelled with suburbs outside the service area, or manufacturer "lifestyle" shots, as illustrative product imagery, never as the client's own job.
+
+## Generated-image realism and independent placement review (2.1)
+
+Before claiming first-party assets were insufficient, retain the actual owned
+website/subdomain/social inventory and the suitability/rights decisions. Do not
+replace available real team or office evidence merely because an illustration
+is easier. Inspect generated lighting direction, depth of field, anatomy, hands,
+faces, architecture, texture and consistency with the room/context. Review the
+actual optimized desktop/phone crops and the adjacent message; a prompt or
+original-file inspection alone is insufficient. Use a separate native image
+reviewer when requested and available, otherwise disclose self-review.
+
+Do not attach a generated face to a real named reviewer. Missing portraits can
+remain absent; explicit review concepts can reserve clearly labeled unassigned
+image/video slots. Keep replacement/removal requirements and per-image
+disclosures clear without redundant space-consuming warnings. The image is not
+proof, even when the owner intends to replace it before launch.

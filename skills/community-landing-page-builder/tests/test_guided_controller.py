@@ -90,6 +90,96 @@ class GuideTests(unittest.TestCase):
         self.complete_business();guide.answer(self.root,self.event({'conversion':'enquire','keywords':'roof inspection near me','follow_up':'The owner calls back during office hours'}));self.confirm()
         self.assertEqual(guide.next_action(self.root)['operation'],'scaffold');guide.local(self.root,'scaffold')
         self.assertTrue((self.root/'src/worker.js').is_file());self.assertEqual(guide.config(self.root)['backend']['provider'],'cloudflare-d1')
+        self.assertEqual(guide.config(self.root)['webhook_url'],'/api/leads')
+        self.assertEqual([field['name'] for field in guide.config(self.root)['form_fields']],['name','phone','email'])
+    def test_unrelated_answer_preserves_existing_static_enquiry_contract(self):
+        self.complete_business()
+        value=guide.config(self.root)
+        value['conversion']['type']='enquire'
+        value['backend']={'provider':'none','response_contract':'external-confirmed'}
+        value['form_fields']=[{'name':'phone','type':'tel','required':True}]
+        value['webhook_url']='https://crm.example.test/intake'
+        self.save('funnel.json',value)
+        guide.answer(self.root,self.event({'region':'Updated supported region'}))
+        actual=guide.config(self.root)
+        self.assertEqual(actual['backend'],value['backend'])
+        self.assertEqual(actual['form_fields'],value['form_fields'])
+        self.assertEqual(actual['webhook_url'],value['webhook_url'])
+        self.assertEqual(actual['guided_workflow']['profile'],'static_action')
+        self.assertEqual(actual['guided_workflow']['copy_format'],'structured')
+        self.assertFalse((self.root/'src/worker.js').exists())
+    def test_new_enquiry_preserves_preconfigured_external_route(self):
+        self.complete_business()
+        value=guide.config(self.root)
+        value['form_fields']=[{'name':'phone','type':'tel','required':True}]
+        value['webhook_url']='https://crm.example.test/intake'
+        self.save('funnel.json',value)
+        guide.answer(self.root,self.event({'conversion':'enquire'}))
+        actual=guide.config(self.root)
+        self.assertEqual(actual['backend']['provider'],'none')
+        self.assertEqual(actual['webhook_url'],value['webhook_url'])
+        self.assertEqual(actual['form_fields'],value['form_fields'])
+        self.assertEqual(actual['publish_target'],'cloudflare-pages')
+        self.assertEqual(actual['product_mode'],'static-only')
+    def test_promoting_static_callback_to_primary_keeps_no_database_contract(self):
+        self.complete_business()
+        value=guide.config(self.root)
+        value['backend']={'provider':'none','response_contract':'external-confirmed'}
+        value['product_mode']='static-only'
+        value['form_fields']=[{'name':'phone','type':'tel','required':True}]
+        value['webhook_url']=''
+        self.save('funnel.json',value)
+        guide.answer(self.root,self.event({'conversion':'enquire'}))
+        actual=guide.config(self.root)
+        self.assertEqual(actual['conversion']['type'],'enquire')
+        self.assertEqual(actual['backend'],value['backend'])
+        self.assertEqual(actual['product_mode'],'static-only')
+        self.assertEqual(actual['form_fields'],value['form_fields'])
+        self.assertEqual(actual['webhook_url'],'')
+        self.assertEqual(actual['guided_workflow']['profile'],'static_action')
+        self.assertEqual(actual['guided_workflow']['copy_format'],'structured')
+        self.assertFalse((self.root/'src/worker.js').exists())
+    def test_call_primary_retains_secondary_callback_in_static_preview(self):
+        self.complete_business()
+        value=guide.config(self.root)
+        value['form_fields']=[{'name':'name','type':'text','required':True},
+                              {'name':'phone','type':'tel','required':True}]
+        # An unwired requested form remains a preview, not a new database or a
+        # falsely routed form. Projection preserves the requirement for QA.
+        self.save('funnel.json',value)
+        guide.answer(self.root,self.event({'offer':'An updated supported offer'}))
+        actual=guide.config(self.root)
+        self.assertEqual(actual['conversion']['type'],'call')
+        self.assertEqual(actual['conversion']['destination'],'tel:+15555550123')
+        self.assertEqual(actual['backend']['provider'],'none')
+        self.assertEqual(actual['form_fields'],value['form_fields'])
+        self.assertEqual(actual['webhook_url'],'')
+        self.assertEqual(actual['guided_workflow']['copy_format'],'structured')
+    def test_explicit_static_enquiry_is_not_given_a_fake_receiver(self):
+        self.complete_business()
+        value=guide.config(self.root)
+        value['conversion']['type']='enquire'
+        value['backend']={'provider':'none'}
+        value['form_fields']=[{'name':'phone','type':'tel','required':True}]
+        value['webhook_url']=''
+        self.save('funnel.json',value)
+        guide.answer(self.root,self.event({'region':'Another supported region'}))
+        actual=guide.config(self.root)
+        self.assertEqual(actual['backend']['provider'],'none')
+        self.assertEqual(actual['webhook_url'],'')
+        self.assertEqual(actual['form_fields'],value['form_fields'])
+        self.assertEqual(actual['guided_workflow']['profile'],'static_action')
+        self.assertFalse((self.root/'src/worker.js').exists())
+    def test_call_primary_retains_selected_bundled_callback_backend(self):
+        self.complete_business()
+        guide.answer(self.root,self.event({'conversion':'enquire'}))
+        before=guide.config(self.root)
+        guide.answer(self.root,self.event({'conversion':'call'}))
+        actual=guide.config(self.root)
+        self.assertEqual(actual['backend'],before['backend'])
+        self.assertEqual(actual['form_fields'],before['form_fields'])
+        self.assertEqual(actual['webhook_url'],'/api/leads')
+        self.assertEqual(actual['guided_workflow']['profile'],'lead_inbox')
     def test_preview_does_not_request_unneeded_hosting(self):
         self.complete_business();self.confirm()
         with patch.object(guide.workflow_progress,'inspect',return_value={'stage':'publishing_setup','blockers':[]}):

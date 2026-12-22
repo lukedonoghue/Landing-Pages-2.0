@@ -95,3 +95,25 @@ A technically correct page fails the visual gate when these questions expose a c
 ## Required first-build comparison
 
 Before calling an initial build final, execute [control-comparison.md](control-comparison.md). Compare both the actual copy and layout with Blue Mountain, apply the warranted checklist, and freshly inspect the improved result. Clean Slate remains a finish reference; it must not override the owner's requested simple, direct, customer-oriented Blue Mountain discipline.
+
+## Design resets and page families (2.1)
+
+Use [offer-led-research.md](offer-led-research.md) for requested premium/X
+discovery and the [dated reference index](design-reference-index.json) as
+research starting points. Reinspect selected sites; archived examples establish
+neither current behavior nor conversion superiority. When a prior direction was
+rejected or a large suite shares a visual system, first implement a representative
+hero, substantive lower section, controls and phone layout, then critically
+compare it with the chosen reference lessons before extending the suite. Do not
+add a human approval pause unless requested. A palette change alone is not a
+new composition. Keep approved structure when the request is visual only.
+
+Assess density, rhythm and hierarchy at actual content lengths. Use purposeful
+images through the page, including place, property, process and team where
+appropriate; do not fill whitespace mechanically or imply an exclusive audience
+through repetitive generic casting. Check repeated nearby portraits, CTA/helper
+groups, footer wraps, office/firm relationships and meaningful section contrast.
+Apply current project preferences across all affected components. A three-icon
+row, a separator ban or a particular image ratio is a project choice, not a
+universal formula for premium design. See
+[feedback-and-page-review.md](feedback-and-page-review.md) for targeted checks.

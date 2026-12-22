@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "version": "2.1.0",
+  "prepared_at": "2026-12-22T09:01:16.796090+00:00",
+  "scope": "Curated dated research starting points, not ranked winners or current site certifications. Original private project evidence is not distributed.",
+  "limits": [
+    "Reinspect selected live destinations and states before use; archived dates are not current verification.",
+    "No independently verified comparable conversion/qualified-lead uplift established.",
+    "Do not copy assets, identities, claims, testimonials, offers or legal terms.",
+    "Interactions/lead delivery were not fully tested; capture/source scope is stated per example."
+  ],
+  "references": [
+    {
+      "id": "bowen",
+      "name": "Seth C. Bowen landing page",
+      "url": "https://divorce.sethbowenlaw.com/proven-family-attorney",
+      "category": "supplied conversion architecture",
+      "observed_on": [
+        "2026-10-30"
+      ],
+      "observation_basis": "Archived live desktop1440/mobile390 captures plus sampled source-recording address bar at02:10.",
+      "useful_for": [
+        "Specific service/outcome/offer hierarchy",
+        "Early named identity, review placement and short contact form"
+      ],
+      "discovery_trails": [],
+      "version_note": "The supplied sethbowenian hostname failed DNS. A separately reached sethbowenlaw page was matched to the historical recording; no redirect was established."
+    },
+    {
+      "id": "pea",
+      "name": "Phoenix East Aviation landing page",
+      "url": "https://pea-us.pagedemo.co",
+      "category": "supplied conversion architecture",
+      "observed_on": [
+        "2026-10-30"
+      ],
+      "observation_basis": "Archived live desktop1440/mobile390 captures; blank hero-popup first-step DOM inspected.",
+      "useful_for": [
+        "Explicit information offer and benefit/mechanism structure",
+        "Early sourced-proof roles and compact credibility band"
+      ],
+      "discovery_trails": []
+    },
+    {
+      "id": "tate",
+      "name": "Tate Law",
+      "url": "https://www.tateesq.com/",
+      "category": "supplied personal/interactive video concept",
+      "observed_on": [
+        "2026-10-30",
+        "2026-12-14"
+      ],
+      "observation_basis": "Archived live homepage inspection and captures; historical branching experience sampled in supplied recording.",
+      "useful_for": [
+        "Useful answer followed by relevant question choices",
+        "A personal introduction leading toward an appropriate call/contact action"
+      ],
+      "discovery_trails": [],
+      "version_note": "Historical recording showed branching questions; the inspected live introduction differed. Reinspect actual branches and do not assume name personalization."
+    },
+    {
+      "id": "morris",
+      "name": "Morris Legal",
+      "url": "https://www.morrislegal.co.nz/",
+      "category": "direct family/trusts practice design",
+      "observed_on": [
+        "2026-12-14"
+      ],
+      "observation_basis": "Archived live1440/1280/390 deep captures; contact entry and first-field focus only.",
+      "useful_for": [
+        "Confident practice masthead",
+        "Separate substantial workplace image and distinct content chapters"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://www.morrislegal.co.nz/",
+          "type": "live source and footer-credit trail"
+        }
+      ]
+    },
+    {
+      "id": "randazzo",
+      "name": "Randazzo & Randazzo",
+      "url": "https://randazzolaw.com/",
+      "category": "direct estate-law design and buyer framing",
+      "observed_on": [
+        "2026-12-14"
+      ],
+      "observation_basis": "Archived live1440/1280/390 deep captures; contact route opened without entry.",
+      "useful_for": [
+        "Composed panoramic first screen with contact access",
+        "Situation-based planning/care/estate-administration distinctions"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://zoweagency.com/showcase/randazzo-law/",
+          "type": "creator case linked to live firm"
+        }
+      ]
+    },
+    {
+      "id": "forsters",
+      "name": "Forsters",
+      "url": "https://www.forsters.co.uk/",
+      "category": "private-client/property brand system",
+      "observed_on": [
+        "2026-12-14",
+        "2026-12-15"
+      ],
+      "observation_basis": "Archived live desktop/short-laptop/phone captures plus later reference-capture observations.",
+      "useful_for": [
+        "Coherent original graphic vocabulary",
+        "Service/people/explanation chapters using one recognizable system"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://www.living-group.com/our-work/case-studies/forsters/",
+          "type": "creator case; version caveat applies"
+        }
+      ]
+    },
+    {
+      "id": "vacca",
+      "name": "Vacca Family Law Group",
+      "url": "https://www.vaccalaw.com/",
+      "category": "adjacent legal lead-generation design",
+      "observed_on": [
+        "2026-12-14"
+      ],
+      "observation_basis": "Archived live1440/1280/390 captures; contact entry inspected without details or submit.",
+      "useful_for": [
+        "Recognizable local context",
+        "Visible phone/conversation actions and substantial service imagery"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://www.vaccalaw.com/",
+          "type": "live firm; report identifies DigitalSilk case trail without a preserved exactcaseURL"
+        }
+      ]
+    },
+    {
+      "id": "clarke",
+      "name": "Clarke & Son",
+      "url": "https://www.clarkeandson.co.uk/",
+      "category": "adjacent legal brand craft",
+      "observed_on": [
+        "2026-12-14"
+      ],
+      "observation_basis": "Archived live1440/1280/390 captures and retained official X launch post.",
+      "useful_for": [
+        "Distinctive identity motif carried across people/service chapters",
+        "Visible mobile phone/enquiry bar"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://x.com/ClarkeandSon/status/1934527672555655178",
+          "type": "official firm launch post",
+          "published_on": "2025-06-16",
+          "retrieved_on": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "pxr",
+      "name": "PXR Legal",
+      "url": "https://pxr-legal.com/",
+      "category": "adjacent specialist legal art direction",
+      "observed_on": [
+        "2026-12-14"
+      ],
+      "observation_basis": "Archived live1440/1280/390 captures; observed redirect to pxr.law.",
+      "useful_for": [
+        "Deliberate typography and large proof surfaces",
+        "Different identity from a conventional cutout-portrait brochure"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://x.com/awwwards/status/1426542930630782987",
+          "type": "historical award/creator trail",
+          "published_on": "2021-08-14",
+          "retrieved_on": "2026-12-14"
+        }
+      ],
+      "version_note": "Archived redirect to https://pxr.law/;2021award trail does not establish current authorship."
+    },
+    {
+      "id": "sds",
+      "name": "Streathers Daynes Smith",
+      "url": "https://www.streathersdaynessmith.co.uk/",
+      "category": "broader legal-industry art direction",
+      "observed_on": [
+        "2026-12-14"
+      ],
+      "observation_basis": "Archived live1440/1280/390 deep captures after cookie rejection; contact entry/focus only.",
+      "useful_for": [
+        "Distinctive framed local artwork and people photography",
+        "Variable chapter scale and coherent firm identity"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://bristolcreativeindustries.com/mud-launches-new-website-for-law-firm-streathers-daynes-smith/",
+          "type": "public launch/creator account",
+          "published_on": "2026-10-21",
+          "retrieved_on": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "glenmede",
+      "name": "Glenmede",
+      "url": "https://www.glenmede.com/",
+      "category": "adjacent wealth-adviser composition",
+      "observed_on": [
+        "2026-12-15"
+      ],
+      "observation_basis": "Archived full-page1440/390 screenshots visually reviewed by research specialist; homepage/contact text read.",
+      "useful_for": [
+        "Mixed-scale architecture and household detail",
+        "Editorial image/type alignments and changing photographic rhythm"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://www.takeoffnyc.com/case-studies/glenmede",
+          "type": "creator case, not independently verified conversion evidence"
+        }
+      ]
+    },
+    {
+      "id": "mtg",
+      "name": "Maurice Turnor Gardner",
+      "url": "https://www.mauriceturnorgardner.com/",
+      "category": "direct private-client legal composition",
+      "observed_on": [
+        "2026-12-15"
+      ],
+      "observation_basis": "Archived full-page1440/390 screenshots visually reviewed; homepage/launch text read.",
+      "useful_for": [
+        "Place/detail/portrait variation across legal content",
+        "Distinct display/body typography roles"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://www.mauriceturnorgardner.com/news/maurice-turnor-gardner-updates-brand-and-website/",
+          "type": "firm refresh announcement",
+          "published_on": "2026-03-13",
+          "retrieved_on": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "phb",
+      "name": "Payne Hicks Beach",
+      "url": "https://www.phb.co.uk/",
+      "category": "direct estate/succession legal context",
+      "observed_on": [
+        "2026-12-15"
+      ],
+      "observation_basis": "Research text read plus separate coordinator actual live1440/390 reduced-motion captures and DOM typography.",
+      "useful_for": [
+        "Early phone visibility",
+        "Clear service journeys with named specialists and place context"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://chalk.co.uk/case_study/payne-hicks-beach/",
+          "type": "creator case linked to firm"
+        }
+      ]
+    },
+    {
+      "id": "valhyr",
+      "name": "Valhyr Capital",
+      "url": "https://www.valhyrcapital.com/",
+      "category": "adjacent financial-adviser contact craft",
+      "observed_on": [
+        "2026-12-15"
+      ],
+      "observation_basis": "Retained X post, matching creator case/live identity, full-page1440/390 screenshots visually reviewed.",
+      "useful_for": [
+        "Purposeful founder/contact portrait chapters",
+        "Coherent calendar-link and label family"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://x.com/florian_bodelot/status/1932696871052378577",
+          "type": "creator launch post",
+          "published_on": "2025-06-11",
+          "retrieved_on": "2026-12-15"
+        },
+        {
+          "url": "https://www.digidop.com/cases-studies/valhyr",
+          "type": "creator case; delivery/Lighthouse/social metrics are not qualified-lead proof"
+        }
+      ],
+      "version_note": "Xshortlink expansion was unavailable; identity was triangulated through creator/live-site sources. Xmedia was not watched."
+    },
+    {
+      "id": "circle",
+      "name": "Circle Partners",
+      "url": "https://circlepartners.in/",
+      "category": "launched legal-founder identity craft",
+      "observed_on": [
+        "2026-12-15"
+      ],
+      "observation_basis": "Retained founder X post, studio portfolio and matching live footer; full-page1440/390 screenshots visually reviewed.",
+      "useful_for": [
+        "Large authentic-founder identity chapter",
+        "Open practice-area lists instead of identical service cards"
+      ],
+      "discovery_trails": [
+        {
+          "url": "https://x.com/ishandewan_/status/1967991027811463175",
+          "type": "founder launch post",
+          "published_on": "2025-09-16",
+          "retrieved_on": "2026-12-15"
+        },
+        {
+          "url": "https://8pxstudio.com/",
+          "type": "studio portfolio links live domain"
+        }
+      ],
+      "version_note": "Xshortlink expansion was unavailable; identity was triangulated through creator/live-site sources. Xmedia was not watched."
+    }
+  ]
+}
