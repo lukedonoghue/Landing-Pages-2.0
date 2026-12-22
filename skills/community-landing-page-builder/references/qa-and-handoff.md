@@ -97,3 +97,15 @@ Publishing history and sealed nonsecret release evidence remain available for in
 Write the ZIP outside the project, or under `build/`, with a `.zip` extension. Packaging uses a temporary file and validates it before replacement. Source and evidence files are not valid output targets. Packages above the documented implementation limits (20,000 files, 128 MiB per file, 1 GiB uncompressed total) require a deliberate separate handoff arrangement.
 
 The older static-only packaging mode retains its `landing-page/`, `brochure/` and `evidence/` layout. The new portable workflow guarantee applies to the Cloudflare profile; do not describe an old static ZIP as a resumable Worker project.
+
+## Review preview handoff (2.1)
+
+Honor requested output and URL format. Supply full visible URLs when asked, and
+list every relevant offer/support page rather than just the hub. A verified
+already-uploaded version needs its current links, not a duplicate upload. Keep
+current source/deployment pointers distinct from historical runs. Static preview
+verification covers actual deployed bytes/routes and selected local UI only; it
+does not prove call-tracking substitution, live callback delivery, CRM receipt,
+analytics or a connected client domain. Do not change production/DNS during an
+authorized preview-only update. A localhost URL the owner cannot open is not a
+usable handoff; use a supported public preview or validated standalone HTML.

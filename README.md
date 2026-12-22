@@ -1,10 +1,13 @@
-# Landing Pages 2.0
+# Landing Pages 2.1
+
+**Version 2.1.0.** The repository address and installed skill ID remain unchanged.
+See [the 2.1 changes and verification scope](docs/community-landing-page-builder/V2.1-CHANGES.md).
 
 **Give it a business website. Get back a researched, conversion-focused landing page, a working lead funnel, and a guided path to launch.**
 
-Landing Pages 2.0 is built for the part of landing-page work that normally gets split across five different jobs: research, copywriting, design, development, and launch.
+Landing Pages 2.1 is built for the part of landing-page work that normally gets split across five different jobs: research, copywriting, design, development, and launch.
 
-You give it a business website or a clear description of the business. It researches the offer and the customer, writes the copy, builds the page, creates the supporting guide, tests the funnel, improves weak areas, and can guide the final publishing process when you are ready.
+You give it a business website or a clear description of the business. It researches the offer and the customer, writes the copy, builds the selected pages, tests the journey, improves weak areas, and can guide publishing when requested. Guides, video, database/CRM and external integrations follow the selected scope.
 
 The aim is simple: **less briefing, less back-and-forth, and a much more complete first result.**
 
@@ -26,6 +29,8 @@ A typical build covers:
 You do not need to arrive with a finished brief, a CRM choice, a wireframe, or a list of technical requirements.
 
 ## The basic workflow
+
+The 2.1 process also covers per-offer research plans, traceable X/design references, dated decision precedence, separate campaign alignment, per-page feedback closure and targeted preservation checks. A prettier page is not evidence of higher conversions; measurement and release readiness remain explicit.
 
 ### 1. It learns the business
 
@@ -54,11 +59,11 @@ The point is not to make a page look polished around mediocre copy. The argument
 
 The page is built around the business's actual brand, offer, content, and conversion goal.
 
-For enquiry-led pages, a built-in lead inbox and CRM is included by default, so you can test the full journey without first choosing and configuring a separate CRM.
+For enquiry-led pages, a built-in lead inbox and CRM is the default. An explicit static/no-database request or selected external destination is preserved. An unconnected form is labeled as an incomplete review preview.
 
 ### 4. It creates the guide and thank-you experience
 
-Complete builds normally include a useful buyer guide or service guide, not a filler PDF.
+Complete builds normally include a useful buyer guide or service guide. An explicit exclusion or deferment is respected; a selected or promised guide must be real, usable and delivered as agreed.
 
 The thank-you page is built as part of the same experience, with the same brand, proof, benefits, and useful next-step content.
 
@@ -88,7 +93,7 @@ See [GUIDED-PUBLISHING-START-HERE.md](GUIDED-PUBLISHING-START-HERE.md) when you 
 
 Open this repository in a file-capable ChatGPT/Codex or Claude Code session and say:
 
-> Build a landing page for [BUSINESS WEBSITE OR DESCRIPTION] using Landing Pages 2.0 in guided mode. Research the business first, ask me only for anything important you genuinely cannot work out, and take the build through copy, design, QA, and the improved local final. Do not publish until I ask.
+> Build a landing page for [BUSINESS WEBSITE OR DESCRIPTION] using Landing Pages 2.1 in guided mode. Research the business first, ask me only for anything important you genuinely cannot work out, and take the build through copy, design, QA, and the improved local final. Do not publish until I ask.
 
 That is enough to begin.
 

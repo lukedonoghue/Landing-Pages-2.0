@@ -1,5 +1,28 @@
 # Researched reader guide and full thank-you page
 
+## Select the guide before building it (2.1)
+
+An explicit exclusion/deferment overrides the default guide stage. Use existing
+`catalogue.enabled: false`, a substantive `omission_reason` and hash-bound
+`omission_evidence` with the exact owner instruction retained under `research/`.
+This is a sourced user decision, not an invented research conclusion. A genuinely
+research-supported omission uses its actual source instead. Reconcile `brochure_gated` and visible guide advertising with that selection;
+an exclusion is not permission to leave a promised download broken. Do not invoke
+the guide builder for an unselected stage. A guide already promised in the offer
+cannot be silently omitted; revise that promise with authority or keep delivery
+unresolved. Missing client assets alone do not cancel a selected deliverable.
+
+A guide plus checklist must look and work like both. Include useful explanations
+and actionable checkboxes with writing/marking room. If one checklist covers all
+chapters, announce its location at the start and place it clearly at the end. If
+tasks differ by service, keep the relevant checklist beside that explanation.
+Use researched decision questions rather than unsupported legal/medical advice.
+Explain the guide's benefit where the offer is introduced; put a gated download
+on the confirmation after successful submission. A label saying Download should
+deliver a real file, not merely send the reader to another marketing page. Open
+and inspect every actual PDF page and the confirmation/download path before
+asking for owner review.
+
 A valid PDF is not a useful guide. New builds (`quality.reader_guide_version: 1`) must pass a separate content, image, delivery and actual reader-review contract. Keep existing source, copy, image, privacy and publication gates. The scripts never generate facts, fetch images, call a model, declare semantic quality, or authorize publication.
 
 ## What to make
@@ -72,7 +95,7 @@ python3 scripts/build_guide.py . --check
 
 The controller advances through **guide_build → thank_you_build → guide_review**, or routes failed review to **guide_repair**. It then performs the mandatory Blue Mountain comparison and affected final gates. Changes to the main page during that comparison trigger confirmation regeneration; stale evidence blocks acceptance. The existing catalogue gate also independently checks the reader guide and confirmation. The native runner allows these artifacts but not edits to business authority, approvals or controller code.
 
-The original catalogue renderer remains for explicit catalogue/legacy work; it is not the default substitute for a newly requested reader guide. A genuine researched omission must be recorded with `catalogue.omission_reason` and `omission_evidence` entries (`path`, `sha256`, exact `excerpt` from captured `research/` sources); missing images, limited time or absent supplied content are not omission reasons. Source/visual judgments remain the actual reviewer's responsibility. Unit tests use explicitly synthetic evidence and do not prove model-generated copy quality, native subscription availability, live customer enquiries or production deployment.
+The original catalogue renderer remains for explicit catalogue/legacy work; it is not the default substitute for a newly requested reader guide. A genuine researched omission, or an explicit owner exclusion as described above, must be recorded with `catalogue.omission_reason` and `omission_evidence` entries (`path`, `sha256`, exact `excerpt` from captured `research/` sources); missing images, limited time or absent supplied content are not omission reasons. Source/visual judgments remain the actual reviewer's responsibility. Unit tests use explicitly synthetic evidence and do not prove model-generated copy quality, native subscription availability, live customer enquiries or production deployment.
 
 
 ## Explicit native guide-image handoff

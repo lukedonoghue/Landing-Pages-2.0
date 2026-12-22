@@ -170,7 +170,7 @@ def default_cta(value, action):
     return 'Get my free quote' if 'quote' in offer else 'Request a call back'
 
 
-def project_conversion(value):
+def project_conversion(value, previous=None):
     display = get(value, 'client.phone_display')
     if display and not get(value, 'client.phone_uri'):
         put(value, 'client.phone_uri', phone_uri(display))
@@ -178,18 +178,35 @@ def project_conversion(value):
     if not action:
         return
     lead = action == 'enquire'
-    value['backend'] = {'provider':'cloudflare-d1' if lead else 'none','response_contract':'receipt-v1'}
-    value['publish_target'] = 'cloudflare-workers' if lead else 'cloudflare-pages'
-    value['guided_workflow']['profile'] = 'lead_inbox' if lead else 'static_action'
-    value['guided_workflow']['copy_format'] = 'structured' if lead else 'markdown'
-    if lead and not value.get('form_fields'):
+    provider = get(value, 'backend.provider')
+    route = value.get('webhook_url', '')
+    custom_route = bool(route and route != '/api/leads')
+    same_action = previous is None or get(previous, 'conversion.type') == action
+    # The initial static scaffold is only a neutral starting point. A newly
+    # selected, unconfigured enquiry still gets the bundled local inbox. Once
+    # a journey exists, unrelated answers must not replace its explicit backend
+    # or erase a secondary callback form when calling is the primary action.
+    # Promoting that already configured callback to the primary action does not
+    # select a different database or receiver either.
+    retain_backend = provider is not None and (
+        same_action or custom_route or bool(value.get('form_fields'))
+    )
+    if not retain_backend:
+        value.setdefault('backend', {}).update(
+            provider='cloudflare-d1' if lead else 'none', response_contract='receipt-v1')
+    bundled = get(value, 'backend.provider') == 'cloudflare-d1'
+    value['publish_target'] = 'cloudflare-workers' if bundled else 'cloudflare-pages'
+    value['product_mode'] = 'form-crm' if bundled else 'static-only'
+    value['guided_workflow']['profile'] = 'lead_inbox' if bundled else 'static_action'
+    value['guided_workflow']['copy_format'] = 'structured' if lead or value.get('form_fields') else 'markdown'
+    if lead and bundled and not value.get('form_fields'):
         # Local-service lead forms need a callback number; keep the default short.
         value['form_fields'] = [{'name':'name','type':'text','required':True},{'name':'phone','type':'tel','required':True},{'name':'email','type':'email','required':True}]
-    if not lead:
-        value['form_fields'] = []
-        value['webhook_url'] = ''
-    else:
+    value.setdefault('form_fields', [])
+    if bundled and not route:
         value['webhook_url'] = '/api/leads'
+    else:
+        value.setdefault('webhook_url', '')
     if not value.get('cta'):
         value['cta'] = default_cta(value, action)
 
@@ -237,7 +254,7 @@ def answer(root, event):
                     put(value,catalog()[qid]['field'],'')
                     record['answers'].pop(qid)
             record['discovery_applied']=None
-        project_conversion(value)
+        project_conversion(value, old_config)
         record['revision'] += 1
         record['events'][event['event_id']] = {'sha256':event_hash,'revision':record['revision']}
         transaction(root, old_config, old_state, value, record)
@@ -287,7 +304,7 @@ def discover(root):
                 proposed = validate(question, item.get('value'))
                 put(value, question['field'], proposed)
                 record['answers'][question['id']] = {'source':'research','source_path':item['source_path'],'source_sha256':item['source_sha256'],'value_sha256':digest(proposed)}
-        project_conversion(value)
+        project_conversion(value, old_config)
         record.update(discovery_applied=source_hash, revision=record['revision']+1)
         transaction(root, old_config, old_state, value, record)
     return {'status':'applied','revision':record['revision']}

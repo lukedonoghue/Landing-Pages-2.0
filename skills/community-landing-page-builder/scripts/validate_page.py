@@ -146,6 +146,7 @@ def main() -> int:
     index_path = root / "index.html"
     failures: list[str] = []
     config_path=project/'funnel.json'
+    selected = {}
     if config_path.is_file():
         selected=json.loads(config_path.read_text())
         if not selected.get('development_fixture') and selected.get('quality',{}).get('contract_version',0)>=4:
@@ -301,7 +302,25 @@ def main() -> int:
     if main_site_exits:
         failures.append("Paid-ad funnel links back to the main business website: " + "; ".join(sorted(set(main_site_exits))))
     if not linked_pdfs:
-        if args.omit_brochure_reason.strip():
+        catalogue = selected.get('catalogue', {})
+        if isinstance(catalogue, dict) and catalogue.get('enabled') is False:
+            # Use the same captured-source contract as the workflow gate. An
+            # owner's actual scope instruction is valid evidence; inventing a
+            # public URL to satisfy the older CLI-only check is unnecessary.
+            try:
+                import guide_quality
+                guide_quality.validate_omission(project, catalogue)
+                reason = catalogue['omission_reason'].strip()
+                if args.omit_brochure_reason.strip() and args.omit_brochure_reason.strip() != reason:
+                    raise ValueError('CLI PDF omission reason differs from the configured evidence-bound reason')
+                checks['brochure_omission_reason'] = reason
+                checks['brochure_omission_evidence'] = {
+                    'configuration': 'funnel.json#catalogue',
+                    'validated_source_evidence': catalogue['omission_evidence'],
+                }
+            except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
+                failures.append('PDF omission: ' + str(error))
+        elif args.omit_brochure_reason.strip():
             brief_path = project / "build" / "strategy-brief.md"
             try:
                 brief = brief_path.read_text(encoding="utf-8")

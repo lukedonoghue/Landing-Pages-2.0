@@ -95,3 +95,40 @@ The bundled "Forgot your password?" flow records an Admin-approved reset request
 Retain approved campaign fields in first-touch and latest-touch data through the popup form, retries, thank-you navigation and the stored CRM lead. Check exact synthetic values at the database-backed CRM API, not just in the URL or data layer. Test Google click IDs, Meta FBCLID, Microsoft MSCLKID and supported UTM fields. Keep click IDs opaque; do not hash or reinterpret them. Use clearly synthetic IDs without firing production advertising conversions.
 
 Test denied/revoked consent and DNT/GPC separately: lead delivery still works, but optional attribution follows the privacy contract. Unknown URL parameters and contact data do not become tracking fields automatically. Document supported fields and retention scope; the current browser attribution is tab-scoped and is not a claim of cross-device or indefinite return-visit attribution.
+
+## Pages access planning and preview boundaries (2.1)
+
+Choose the actual publishing path before requesting access. Inventory project
+creation, upload, domain association, DNS change and verification; map each to
+its current official endpoint/permission and selected account/zone. Include
+provider discovery only when the known account/resource IDs do not suffice.
+Do not request broad Account Settings access, Workers, D1 or token-creation
+privileges merely for a static Pages upload. Extra selected operations need
+their own verified permissions. A one-time setup plan covers the known workflow,
+not every hypothetical future action. Never promise an untested credential is
+sufficient for all operations.
+
+Provider details checked against official documentation on2026-12-22:
+
+| Operation | Current documented distinction | Source |
+| --- | --- | --- |
+| Pages API setup/upload | Dashboard permission is Cloudflare Pages with Edit access; API names use Pages Write | https://developers.cloudflare.com/pages/configuration/api/ |
+| Associate a Pages custom domain | Domain-create endpoint accepts Pages Write; association does not itself create a DNS record | https://developers.cloudflare.com/api/pages/domains/methods/create/ |
+| External-DNS subdomain | Associate it in Pages, then add the CNAME at the authoritative DNS provider; a Cloudflare zone/nameserver migration is unnecessary | https://developers.cloudflare.com/pages/configuration/custom-domains/ |
+| Token creation | A separate privileged operation; user/account token creation has distinct permissions and is not ordinary Pages deployment access | https://developers.cloudflare.com/fundamentals/api/how-to/create-via-api/ |
+
+Recheck these sources and actual account/resource restrictions before the next
+setup; labels and products change. Registrar identity and authoritative DNS host
+are separate facts. If DNS is external, request its specific DNS-edit access
+instead of assuming a Cloudflare token can change that record. Pages association
+and DNS routing are both necessary; an attached custom domain still needs a
+production deployment to serve content. Keep review branches/immutable preview
+URLs separate from the production project hostname and custom domain.
+
+For preview-only authorization, preserve the production branch/deployment and
+custom-domain/DNS settings. Upload exact reviewed public bytes only, retain the
+returned deployment ID/URL, and verify every route/assets at that URL. Before
+retrying an uncertain create/upload, inspect the recorded operation outcome. Do
+not deploy another copy just because the owner asks for links to the already
+verified revision. Reuse the maintained operator/security workflow; no credential
+from a project conversation belongs in the reusable skill, logs, examples or Git.

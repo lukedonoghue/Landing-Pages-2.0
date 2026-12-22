@@ -133,3 +133,27 @@ Tracking is optional. Preserve only the approved attribution allowlist through t
 For new builds, set `privacy.consent_ui` explicitly. Use `external` when an external consent provider will control optional tracking, and invoke `LeadFunnel.setConsent(...)` only from that provider's current-page signal; a stale stored choice must not activate tags while the provider is pending. Use `disabled` only when optional analytics, advertising, and customer-data matching are disabled; this suppresses the built-in choices UI and does not grant consent. Preserve GPC/DNT opt-outs. Do not build a custom consent banner or assume that a visitor's jurisdiction removes privacy obligations.
 
 If no backend is configured on a form-led page, treat that as an incomplete default build unless the user explicitly selected static-only. A locally verified bundled Worker/D1/CRM journey may support a `local final`; publication still determines whether it is a live lead path. Optional tracking destinations are separate and do not block the built-in CRM.
+
+## Selected call/callback paths and future media (2.1)
+
+Calls may be primary while a callback form remains secondary. Preserve the
+selected destination, field definitions and pending/confirmed behavior during
+guided answers and visual changes. Explicit no-database/static or existing-CRM
+scope takes precedence over scaffolding defaults. Put that decision in existing
+backend/provider, product_mode, conversion, form_fields and destination fields;
+changing only a narrative brief does not configure runtime routing. A disabled
+or unconnected callback is an unresolved preview feature, not a working form.
+Never advertise free intake, a duration or a response time solely because an
+old draft or example used it.
+
+For an explicitly requested video concept, a labeled noninteractive placeholder
+may reserve the intended responsive media geometry. No fake playback, participant,
+quote or rating. Pending media must be replaced or removed and re-reviewed
+before production acceptance. A real video needs authorized media, meaningful
+poster, accessible controls/captions and its own loading/interaction checks.
+
+When dynamic call-number substitution is selected, keep its verified base-number
+contract consistent across visible text, `tel:` destinations, header, hero and
+sticky actions. Do not substitute an arbitrary scraped or invented number for
+the agreed tracking setup. Record any unresolved fallback; a regex-valid phone
+link does not establish successful DNI substitution, attribution or a real call.

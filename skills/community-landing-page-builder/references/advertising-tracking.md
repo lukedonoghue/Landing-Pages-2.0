@@ -103,3 +103,16 @@ The second button appears once the owner sets which CRM stages count, in `funnel
 ```
 
 Each `conversion_name` must exactly match an "Import > Conversions from clicks" action created in Google Ads; `value` is optional (omit it to use the action's default). The conversion time is when the lead first entered that stage, in the site time zone. Click IDs outside Google's format are left out and counted in the download message. Enhanced conversions and GTM remain optional, consent-aware add-ons.
+
+## Campaign message match is a separate scope (2.1)
+
+For authorized read-only campaign-to-page work, use the mapping procedure in
+[offer-led-research.md](offer-led-research.md). Record account identity, dates,
+filters, statuses, unavailable reports and per-page intent/exclusion decisions.
+This audit does not authorize account edits, tagging or conversion tests. If a
+tracking audit is also requested, inspect all accessible URL-template/suffix
+override levels and the actual redirect/parameter chain; do not claim complete
+coverage from campaign keywords alone. Call tracking/DNI, form receipt, CRM
+qualification, GA4 and Ads conversion acceptance are different observations.
+Recheck current provider behavior/policy when configuring them, and do not send
+real names, confidential service questions or other sensitive fields to analytics.

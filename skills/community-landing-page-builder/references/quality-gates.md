@@ -14,7 +14,7 @@ python3 scripts/scan_surfaces.py /path/to/project --report /path/to/project/buil
 python3 scripts/validate_page.py /path/to/project --source-site https://business.example --report /path/to/project/build/static-review.json
 ```
 
-The guide build is first because the static and browser gates must inspect the final served PDF, thank-you preview and download fallback, not a placeholder. `build/guide-build.json` proves generation/render/delivery consistency; the separate catalogue review proves actual page-by-page visual judgment.
+Run the guide build only when selected; a valid explicit owner exclusion uses the existing catalogue omission evidence. When selected, the guide build is first because the static and browser gates must inspect the final served PDF, thank-you preview and download fallback, not a placeholder. `build/guide-build.json` proves generation/render/delivery consistency; the separate catalogue review proves actual page-by-page visual judgment.
 
 The first command blocks prohibited dash characters/entities and unresolved template markers across customer-facing surfaces. The second checks local assets, links, headings, viewport settings, image classification and alt behavior, basic form relationships, primary destinations, and common privacy/tracking failures. Supply the actual main business URL with `--source-site`; repeat for any additional official domains. It also blocks links back to those sites and requires a linked local PDF with a PDF signature. A researched omission uses `--omit-brochure-reason "specific source-supported rationale recorded in the strategy brief"`; this is an auditable exception, not automatic evidence that omission is justified.
 
@@ -227,3 +227,19 @@ In that same acceptance pass, read the rendered hero and headline sequence again
 A selected optional module can be incomplete without blocking the base page only when it is clearly excluded from the delivered claim. Never call the whole result complete while presenting that module as working.
 
 Block typography acceptance when the applied heading or body stack differs from the supplied production page without a documented permitted reason and a close visual match.
+
+## Page-family feedback and scoped repairs (2.1)
+
+Use [feedback-and-page-review.md](feedback-and-page-review.md) when feedback spans
+multiple routes. Maintain an explicit route inventory and independently test
+each offer's copy/proof/fit/flow. Separate campaign alignment from copy/CRO and
+visual checks. The optional `feedback_audit.py` verifies declared checkpoint
+coverage, non-overlapping counts and source/evidence freshness; it cannot
+substitute for actual editorial or pixel review and never grants release status.
+
+Small changes retain accepted context and rerun affected checks, exports and
+shared components. Do not repeat expensive full-suite measurements without a
+new change/failure justifying them. Before reporting a fixed overlap, inspect
+the actual reported browser/width when available, nearby breakpoints, dialogs,
+sticky UI and full content after fonts/images load. A static overflow check is
+not an aesthetic or flow assessment. Missing required input remains unresolved.
